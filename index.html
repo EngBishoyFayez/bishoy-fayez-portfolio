@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bishoy Fayez — Portfolio</title>
+<meta name="claude:search" content="Dark personal portfolio for a freelance web developer: hero with portrait card and floating stat badges, tech stack strip, services, filterable project gallery with browser mockups linking to live demos (e-commerce store, dental clinic, restaurant QR menu, gym, real estate, wedding invitation), process steps and a WhatsApp contact form. Black background with vivid green accents, like a modern agency template.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0c0b;--bg2:#111513;--card:#151a17;--line:#232a26;--ink:#f2f5f3;--mut:#93a09a;--g:#3ddc6e;--g2:#1f8f45}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0 0 .4em;line-height:1.1;font-weight:700}
+h2{font-size:clamp(30px,4.4vw,46px)}
+a{color:inherit}button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.band{padding:clamp(56px,8vw,104px) max(5vw,16px)}.wrap{max-width:1200px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:12px;border:0;background:var(--g);color:#06210f;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.eb{color:var(--g);font-weight:600;font-size:15px;margin:0 0 10px}
+.mut{color:var(--mut)}
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-8%,6%)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px #3ddc6e33}50%{box-shadow:0 0 0 9px #3ddc6e00}}
+
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:#0a0c0bd9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding:0 max(5vw,16px);max-width:none}
+.logo{font:700 20px Sora,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--g);color:#06210f;display:grid;place-items:center;font-style:normal}
+.nl{display:flex;gap:26px;margin-left:auto}.nl a{text-decoration:none;color:var(--mut);font-size:15px}.nl a:hover{color:var(--ink)}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:760px){.nl{display:none}nav .btn{margin-left:auto}}
+</style>
+<nav><div class="wrap"><a class="logo" href="#top"><i>B</i>Bishoy Fayez</a><div class="nl"><a href="#work">Work</a><a href="#design">Design</a><a href="#services">Services</a><a href="#security">Security</a><a href="#process">Process</a><a href="#about">About</a></div><a class="btn" href="#contact">Let's talk</a></div></nav>
+
+<style>
+.hero{position:relative;overflow:hidden;background:var(--bg)}
+.orb{position:absolute;inset:-20% -10% auto auto;width:80%;aspect-ratio:1;background:radial-gradient(closest-side,#16502c 0,#0f3a20 40%,transparent 100%);animation:drift 14s ease-in-out infinite;pointer-events:none}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 60% at 70% 40%,#000,transparent);pointer-events:none}
+.hero .wrap{position:relative}
+.hero .a{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.rot{display:inline-block;color:var(--g);transition:opacity .35s,transform .35s}
+.rot.out{opacity:0;transform:translateY(-14px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,5.8vw,66px);letter-spacing:-.02em}
+.hero h1 span{color:var(--g)}
+.hero p.lead{font-size:19px;color:var(--mut);max-width:32em;margin:0 0 28px}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px}
+.avail{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mut);margin-bottom:18px}
+.avail i{width:9px;height:9px;border-radius:50%;background:var(--g);animation:pulse 2s infinite}
+.pic{position:relative;max-width:470px;justify-self:end;width:100%;animation:up 1.1s .3s cubic-bezier(.2,.7,.2,1) both}
+.ring{position:absolute;inset:-3px;border-radius:31px;overflow:hidden}
+.ring::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent 0 60%,#3ddc6e 80%,transparent 100%);animation:spin 6s linear infinite}
+.frame{position:relative;border-radius:28px;overflow:hidden;background:#050505}
+.frame svg,.frame img{display:block;width:100%;height:auto}
+.fl{position:absolute;background:#121815f2;border:1px solid var(--line);border-radius:18px;padding:14px 18px;animation:bob 6s ease-in-out infinite;box-shadow:0 18px 40px #0008}
+.f3{animation-delay:-2s}.f2{animation-delay:-4s}
+.fl b{display:block;font:700 28px Sora,sans-serif;color:var(--ink)}.fl span{font-size:13px;color:var(--mut)}
+.f1{top:14%;left:-12%}.f2{bottom:10%;right:-6%}
+.f3{bottom:26%;left:-14%;display:flex;gap:10px;align-items:center}
+.f3 em{width:38px;height:38px;border-radius:10px;background:var(--g);display:grid;place-items:center;font-style:normal;color:#06210f;font-weight:800}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.pic{justify-self:center;max-width:380px}.f1{left:-4%}.f3{left:-6%}.f2{right:-2%}}
+</style>
+<header class="band hero" id="top"><div class="orb"></div><div class="grid-bg"></div><div class="wrap">
+ <div>
+  <div class="avail a"><i></i>Available for freelance projects</div>
+  <h1 class="a" style="animation-delay:.12s">I build websites that bring you <span class="rot" id="rot">clients</span>, not just good looks.</h1>
+  <p class="lead a" style="animation-delay:.25s">Hi, I'm Bishoy, a web developer based in Cairo. I design and build fast, mobile-first websites and online stores for clinics, restaurants, gyms, real estate and e-commerce brands — in English and Arabic.</p>
+  <div class="row a" style="animation-delay:.38s"><a class="btn" href="#work">View my work <span aria-hidden="true">→</span></a><a class="btn ghost" href="https://www.fiverr.com/s/3Ab698V" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1dbf73"/><text x="12" y="16.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#fff">fi</text></svg>Order on Fiverr</a></div>
+ </div>
+ <div class="pic">
+  <div class="ring"></div>
+  <div class="frame" id="portrait">
+   <img src="img/portrait.jpg" alt="Bishoy Fayez, web developer" width="900" height="1200">
+  </div>
+  <div class="fl f1"><b>50+</b><span>Projects built</span></div>
+  <div class="fl f3"><em>&lt;/&gt;</em><div><b style="font-size:17px">Full-stack</b><span>Front-end to admin panel</span></div></div>
+  <div class="fl f2"><b style="display:flex;align-items:center;gap:8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3ddc6e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Secure</b><span>Protected by design</span></div>
+ </div>
+</div></header>
+
+<style>
+.stack{border-block:1px solid var(--line);background:var(--bg2);padding:22px 0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.stack .wrap{display:flex;gap:56px;width:max-content;max-width:none;animation:mq 30s linear infinite}
+.stack:hover .wrap{animation-play-state:paused}
+.stack span{display:flex;align-items:center;gap:8px;color:#c4cdc8;font:600 18px Sora,sans-serif;opacity:.85;white-space:nowrap}
+.stack i{width:10px;height:10px;border-radius:3px;background:var(--g);opacity:.8}
+</style>
+<div class="stack"><div class="wrap" id="stack"></div></div>
+
+<style>
+.nums{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:24px;align-items:center}
+.nums h2{font-size:clamp(24px,3vw,32px);margin:0}
+.nums b{display:block;font:800 clamp(40px,5vw,56px)/1 Sora,sans-serif;color:var(--g)}
+.nums span{color:var(--mut);font-size:15px}
+@media(max-width:820px){.nums{grid-template-columns:repeat(3,minmax(0,1fr))}.nums h2{grid-column:1/-1}}
+</style>
+<section class="band" style="padding-block:56px"><div class="wrap nums">
+ <h2>Turning ideas into websites people actually use</h2>
+ <div><b data-n="50" data-s="+">50+</b><span>Projects built</span></div>
+ <div><b data-n="100" data-s="+">100+</b><span>Designs delivered</span></div>
+ <div><b data-n="6">6</b><span>Live demos to try</span></div>
+</div></section>
+
+<style>
+#services{background:var(--bg2)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sh p{max-width:30em;margin:0}
+.sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:6px}
+.s .ic{width:52px;height:52px;border-radius:14px;background:#3ddc6e1f;display:grid;place-items:center;margin-bottom:10px}
+.s h3{font-size:20px}.s p{color:var(--mut);margin:0 0 8px}
+.s ul{margin:0;padding:0;list-style:none;font-size:15px}.s li{padding:4px 0;color:#c4cdc8}
+.s li::before{content:"✓";color:var(--g);margin-right:10px;font-weight:700}
+</style>
+<section class="band" id="services"><div class="wrap">
+ <div class="sh"><div><p class="eb">Services</p><h2 style="margin:0">What I can build for you</h2></div><p class="mut">From a single landing page to a full online store with an admin dashboard.</p></div>
+ <div class="sv" id="sv"></div>
+</div></section>
+
+<style>
+.ft{display:flex;gap:8px;flex-wrap:wrap}
+.ft button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer;font-weight:500}
+.ft button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#06210f}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:20px}
+.pj{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
+.pj.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:stretch}.pj.big .shot{display:flex;align-items:center}
+.shot{overflow:hidden;background:#000}
+.shot img{display:block;width:100%;height:auto}
+.pj .tx{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pj .k{font-size:13px;font-weight:600;color:var(--g)}
+.pj h3{font-size:22px;margin:0}.pj p{margin:0;color:var(--mut)}
+.feat{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px;padding:0;list-style:none}
+.feat li{font-size:13px;border:1px solid var(--line);border-radius:8px;padding:3px 10px;color:#c4cdc8}
+.go{margin-top:auto;color:var(--g);font-weight:600}
+.pj{transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .4s}
+.pj .shot img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pj:hover{border-color:#2f5a3e;transform:translateY(-6px);box-shadow:0 24px 50px #000a}
+.pj:hover .shot img{transform:scale(1.06)}
+.go{transition:letter-spacing .3s}.pj:hover .go{letter-spacing:.02em}
+.s{transition:transform .4s,border-color .3s}.s:hover{transform:translateY(-6px);border-color:#2f5a3e}
+.glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,#3ddc6e14,transparent);pointer-events:none;z-index:1;display:none}
+@media(pointer:fine){.glow{display:block}}
+@media(max-width:860px){.pj.big{grid-template-columns:1fr}}
+</style>
+<section class="band" id="work"><div class="wrap">
+ <div class="sh"><div><p class="eb">Selected work</p><h2 style="margin:0">Projects you can open and try</h2></div><div class="ft" id="ft"></div></div>
+ <div class="pg" id="pg"></div>
+ <p class="mut" style="font-size:14px;margin-top:18px">Demo projects with sample names and data. Every feature is fully working.</p>
+</div></section>
+
+<style>
+#security{position:relative;overflow:hidden;background:#050505;border-top:1px solid var(--line)}
+#security .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center}
+.shield{position:relative;max-width:420px;margin:auto;width:100%;aspect-ratio:1}
+.shield svg{width:100%;height:auto;display:block}
+.shield .rg{position:absolute;inset:0;border-radius:50%;border:1px solid #3ddc6e40;animation:ping 3.2s cubic-bezier(.2,.7,.2,1) infinite}
+.shield .rg:nth-child(2){animation-delay:1.06s}.shield .rg:nth-child(3){animation-delay:2.13s}
+@keyframes ping{from{transform:scale(.55);opacity:.9}to{transform:scale(1.15);opacity:0}}
+@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(150px)}}
+.scan{animation:scan 3.6s ease-in-out infinite}
+.sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.sec div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;transition:border-color .3s,transform .3s}
+.sec div:hover{border-color:#2f5a3e;transform:translateY(-4px)}
+.sec b{display:flex;align-items:center;gap:8px;font:600 16px Sora,sans-serif;margin-bottom:4px}
+.sec b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g)}
+.sec span{color:var(--mut);font-size:14px}
+.term{margin-top:18px;background:#000;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:#8fe3a9;overflow-x:auto;white-space:pre}
+.term i{font-style:normal;color:var(--mut)}
+@media(max-width:860px){#security .wrap{grid-template-columns:1fr}.shield{max-width:300px}}
+@media(max-width:480px){.sec{grid-template-columns:1fr}}
+</style>
+<section class="band" id="security"><div class="wrap">
+ <div class="shield" aria-hidden="true">
+  <div class="rg"></div><div class="rg"></div><div class="rg"></div>
+  <svg viewBox="0 0 400 400">
+   <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3a28"/><stop offset="1" stop-color="#0b140f"/></linearGradient>
+   <clipPath id="sc"><path d="M200 60l120 44v90c0 76-52 124-120 146-68-22-120-70-120-146v-90z"/></clipPath></defs>
+   <circle cx="200" cy="200" r="150" fill="#3ddc6e" opacity=".06"/>
+   <path d="M200 60l120 44v90c0 76-52 124-120 146-68-22-120-70-120-146v-90z" fill="url(#sg)" stroke="#3ddc6e" stroke-width="3"/>
+   <g clip-path="url(#sc)"><rect class="scan" x="60" y="90" width="280" height="6" fill="#3ddc6e" opacity=".55"/><rect class="scan" x="60" y="70" width="280" height="26" fill="#3ddc6e" opacity=".08"/></g>
+   <rect x="160" y="176" width="80" height="66" rx="10" fill="#3ddc6e"/>
+   <path d="M174 176v-18a26 26 0 0 1 52 0v18" fill="none" stroke="#3ddc6e" stroke-width="10"/>
+   <circle cx="200" cy="204" r="8" fill="#06210f"/><rect x="196" y="206" width="8" height="18" rx="3" fill="#06210f"/>
+  </svg>
+ </div>
+ <div>
+  <p class="eb">Security</p>
+  <h2>Built by an IT professional, protected like one</h2>
+  <p class="mut" style="font-size:17px;margin:0">My day job is in IT, so security isn't an add-on. Every site I deliver is hardened against common attacks, and I can secure and monitor your existing website too.</p>
+  <div class="sec">
+   <div><b>SSL &amp; HTTPS</b><span>Encrypted connections and secure headers on every page.</span></div>
+   <div><b>Attack protection</b><span>Defenses against SQL injection, XSS, spam bots and brute-force logins.</span></div>
+   <div><b>Firewall &amp; CDN</b><span>Cloudflare setup to block bad traffic and keep the site fast.</span></div>
+   <div><b>Secure admin access</b><span>Strong roles, two-factor login and access you control.</span></div>
+   <div><b>Backups</b><span>Automatic backups so your site can be restored quickly.</span></div>
+   <div><b>Updates &amp; monitoring</b><span>Regular updates and checks to catch problems early.</span></div>
+  </div>
+  <div class="term" id="term"></div>
+ </div>
+</div></section>
+
+<style>
+#design{background:#050505;border-top:1px solid var(--line)}
+.dz{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.dcard h3{font-size:22px;margin:0}.dcard p{margin:0;color:var(--mut)}
+.pages{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.pages button{flex:0 0 calc(25% - 9px);min-width:130px;scroll-snap-align:start;border:0;padding:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#000;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.pages button:hover{transform:translateY(-6px) rotate(-1deg)}
+.pages img{display:block;width:100%;height:auto}
+.vip{border:0;padding:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#fff;transition:transform .4s}.vip:hover{transform:scale(1.02)}
+.vip img{display:block;width:100%;height:auto}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;border:1px solid var(--line);border-radius:8px;padding:3px 10px;color:#c4cdc8}
+@media(max-width:860px){.dz{grid-template-columns:1fr}.pages button{flex-basis:42%}}
+.more{margin-top:20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;background:linear-gradient(110deg,#123d22,#0b140f 60%);border:1px solid #2f5a3e;border-radius:24px;padding:22px 28px;text-decoration:none;transition:transform .4s}
+.more:hover{transform:translateY(-4px)}.more b{font:800 clamp(40px,5vw,60px)/1 Sora,sans-serif;color:var(--g)}.more h3{font-size:20px;margin:0}.more p{margin:4px 0 0;color:var(--mut)}.more span{color:var(--g);font-weight:600}
+@media(max-width:640px){.more{grid-template-columns:1fr}}
+.lb{position:fixed;inset:0;z-index:80;background:#000e;display:none;align-items:center;justify-content:center;padding:56px 16px}
+.lb.open{display:flex}
+.lb img{max-width:min(100%,900px);max-height:100%;border-radius:10px;box-shadow:0 30px 80px #000}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid #333;background:#111;color:#fff;font-size:22px;cursor:pointer}
+.lbx{top:14px;right:14px}.lbp{left:14px;top:50%}.lbn{right:14px;top:50%}
+.lbc{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:var(--mut);font-size:14px}
+</style>
+<section class="band" id="design"><div class="wrap">
+ <div class="sh"><div><p class="eb">Design work</p><h2 style="margin:0">Print &amp; brand design</h2></div><p class="mut">A few highlights from 100+ designs: menus, cards and brand pieces. Click any page to view it full size.</p></div>
+ <div class="dz">
+  <article class="dcard rv">
+   <div class="pages" id="pages"></div>
+   <div><h3>Dainties — café menu</h3><p>A four-page menu for a café brand: illustrated cover, food and drinks pages with product photography and clear pricing.</p></div>
+   <div class="tags"><span>Menu design</span><span>Layout</span><span>Typography</span><span>Print</span></div>
+  </article>
+  <article class="dcard rv" style="transition-delay:.12s">
+   <button class="vip" data-i="4" aria-label="View VIP card full size"><img src="img/vip.webp" alt="VIP special guest card in gold lettering" loading="lazy"></button>
+   <div><h3>VIP guest card</h3><p>An elegant event pass with gold lettering and fine line details.</p></div>
+   <div class="tags"><span>Event design</span><span>Gold foil style</span></div>
+  </article>
+ </div>
+ <a class="more rv" href="https://wa.me/201004833963?text=Hi%20Bishoy%2C%20I%27d%20like%20to%20see%20more%20of%20your%20designs" target="_blank" rel="noopener"><b>100+</b><div><h3>More designs on request</h3><p>Social media posts, logos, menus, invitations and print. Message me to see the full collection.</p></div><span>See more →</span></a>
+</div></section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Design viewer"><img id="lbImg" alt=""><button class="lbx" id="lbx" aria-label="Close">×</button><button class="lbp" id="lbp" aria-label="Previous">‹</button><button class="lbn" id="lbn" aria-label="Next">›</button><div class="lbc" id="lbc"></div></div>
+
+<style>
+#process{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.stp{border-top:2px solid var(--line);padding-top:20px;position:relative}
+.stp::before{counter-increment:s;content:"0" counter(s);position:absolute;top:-2px;left:0;width:56px;height:2px;background:var(--g);font-size:0}
+.stp small{display:block;color:var(--g);font:700 15px Sora,sans-serif;margin-bottom:6px}
+.stp h3{font-size:20px}.stp p{margin:0;color:var(--mut)}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="process"><div class="wrap">
+ <p class="eb">Process</p><h2>How we'll work together</h2>
+ <div class="steps" style="margin-top:28px">
+  <div class="stp"><small>Step 1</small><h3>Discovery call</h3><p>You tell me about your business and goals. I send a clear quote and timeline.</p></div>
+  <div class="stp"><small>Step 2</small><h3>Design</h3><p>You get a first version to preview on your own phone and give feedback.</p></div>
+  <div class="stp"><small>Step 3</small><h3>Build</h3><p>I develop every page and feature, then apply your revisions.</p></div>
+  <div class="stp"><small>Step 4</small><h3>Launch</h3><p>I deploy to your domain and show you how to update your content.</p></div>
+ </div>
+</div></section>
+
+<style>
+#about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+#about p{color:var(--mut);font-size:17px}
+.why{display:grid;gap:12px}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.why b{display:block;font:600 17px Sora,sans-serif;margin-bottom:2px}.why span{color:var(--mut);font-size:15px}
+@media(max-width:820px){#about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about"><div class="wrap">
+ <div><p class="eb">About me</p><h2>An IT background, a builder's mindset</h2>
+  <p>I come from an IT background, so I care about the parts clients don't see: speed, security, clean code and a site that keeps working after launch.</p>
+  <p>I build for real businesses in Egypt and abroad — with WhatsApp ordering, cash-on-delivery checkout, Arabic right-to-left layouts and dashboards owners can manage themselves.</p></div>
+ <div class="why">
+  <div><b>Mobile-first</b><span>Most of your customers are on their phones. Every page is built for them first.</span></div>
+  <div><b>Bilingual, done right</b><span>Proper Arabic RTL layouts, not just translated text.</span></div>
+  <div><b>Built to convert</b><span>Clear calls to action, booking and ordering flows that lead to real messages and sales.</span></div>
+  <div><b>Support after launch</b><span>Hosting, updates and small changes when you need them.</span></div>
+ </div>
+</div></section>
+
+<style>
+#contact{background:radial-gradient(60% 80% at 15% 50%,#123d22 0,transparent 70%),var(--bg2)}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+#contact form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,30px)}
+#contact label{font-weight:500;font-size:15px}#contact .full{grid-column:1/-1}
+#contact input,#contact select,#contact textarea{width:100%;min-height:50px;margin-top:6px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+#contact textarea{min-height:120px;resize:vertical}
+.ci p{margin:8px 0;font-size:17px}.ci b{color:var(--ink)}
+.err{color:#ff8a7a;min-height:1.3em;margin:0}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){#contact .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){#contact form{grid-template-columns:1fr}}
+</style>
+<section class="band" id="contact"><div class="wrap">
+ <div class="ci"><p class="eb">Contact</p><h2>Have a project in mind?</h2><p class="mut">Send me your idea and I'll reply with a quote and timeline.</p>
+  <p><b>WhatsApp:</b> <a class="mut" id="phTxt" href="https://wa.me/201004833963" target="_blank" rel="noopener"></a></p><p><b>Email:</b> <a class="mut" id="emTxt" href="mailto:beashoofayez159@gmail.com"></a></p><p><b>Fiverr:</b> <a class="mut" href="https://www.fiverr.com/s/3Ab698V" target="_blank" rel="noopener">View my Fiverr gig</a></p><a class="btn ghost" style="margin-top:10px" href="https://www.fiverr.com/s/3Ab698V" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1dbf73"/><text x="12" y="16.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#fff">fi</text></svg>Order safely on Fiverr</a></div>
+ <form id="cf" novalidate>
+  <label>Your name<input id="cn" autocomplete="name"></label>
+  <label>Project type<select id="ct"><option>Landing page</option><option>Business website</option><option>QR menu</option><option>Online store</option><option>Fix or redesign a website</option><option>Something else</option></select></label>
+  <label class="full">Tell me about your project<textarea id="cm" placeholder="Your business, the features you need, and any deadline…"></textarea></label>
+  <p class="err full" id="ce"></p>
+  <button class="btn full">Send via WhatsApp <span aria-hidden="true">→</span></button>
+ </form>
+</div></section>
+<div class="glow" id="glow"></div>
+<footer><div class="wrap"><span>© Bishoy Fayez</span><span>Web design &amp; development · Cairo, Egypt</span></div></footer>
+
+<script>
+{
+/* Edit your details here */
+const ME={whatsapp:"201004833963",phoneShown:"+20 100 483 3963",email:"beashoofayez159@gmail.com"};
+const $=id=>document.getElementById(id);
+$('phTxt').textContent=ME.phoneShown;$('emTxt').textContent=ME.email;
+
+const TECH=["HTML5","CSS3","JavaScript","React","TypeScript","Tailwind CSS","Supabase","WordPress","Figma","Responsive design"];
+$('stack').innerHTML=[...TECH,...TECH].map((t,i)=>`<span${i>=TECH.length?' aria-hidden="true"':''}><i></i>${t}</span>`).join('');
+const RM=false;
+
+/* rotating word */
+const words=["clients","sales","bookings","orders"];let wi=0;const rot=$('rot');
+if(!RM)setInterval(()=>{rot.classList.add('out');setTimeout(()=>{wi=(wi+1)%words.length;rot.textContent=words[wi];rot.classList.remove('out')},350)},2600);
+
+/* cursor glow */
+const glow=$('glow');let gx=0,gy=0,tx=0,ty=0;
+if(!RM&&matchMedia('(pointer:fine)').matches){addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});(function loop(){gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;glow.style.transform=`translate(${gx}px,${gy}px)`;requestAnimationFrame(loop)})()}
+
+/* designs + lightbox */
+const D=[["img/dainties-cover.webp","Dainties — menu cover"],["img/dainties-food.webp","Dainties — food page"],["img/dainties-drinks-1.webp","Dainties — drinks page 1"],["img/dainties-drinks-2.webp","Dainties — drinks page 2"],["img/vip.webp","VIP guest card"]];
+$('pages').innerHTML=D.slice(0,4).map((d,i)=>`<button data-i="${i}" aria-label="View ${d[1]}"><img src="${d[0]}" alt="${d[1]}" loading="lazy"></button>`).join('');
+let li=0;const lb=$('lb');
+const show=i=>{li=(i+D.length)%D.length;$('lbImg').src=D[li][0];$('lbImg').alt=D[li][1];$('lbc').textContent=`${D[li][1]} · ${li+1} / ${D.length}`};
+$('design').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;show(+b.dataset.i);lb.classList.add('open');$('lbx').focus()});
+const close=()=>lb.classList.remove('open');
+$('lbx').addEventListener('click',close);$('lbp').addEventListener('click',()=>show(li-1));$('lbn').addEventListener('click',()=>show(li+1));
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)});
+
+const ico=d=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3ddc6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const SV=[
+ ["Landing pages","A focused single page for a product, offer or campaign, built to turn visitors into leads.",["Custom design for your brand","WhatsApp & lead forms","Ready for ads"],"M4 4h16v16H4zM4 9h16"],
+ ["Business websites","A complete site for your clinic, company, gym or restaurant.",["Booking & order flows","Maps, hours & contact","Domain & hosting setup"],"M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"],
+ ["QR menus","A digital menu customers open from the table, with ordering built in.",["Categories & search","Cart sent to WhatsApp","Easy price updates"],"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z"],
+ ["Online stores","A full store with cash on delivery and shipping across Egypt.",["Sizes, colors & stock","Discount codes","Admin dashboard"],"M5 7h14l-1.5 12h-11zM9 7a3 3 0 0 1 6 0"],
+ ["Website security","Hardening, monitoring and backups for new and existing websites.",["SSL & secure hosting setup","Malware & attack protection","Daily backups"],"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"]
+];
+$('sv').innerHTML=SV.map(s=>`<article class="s"><div class="ic">${ico(s[3])}</div><h3>${s[0]}</h3><p>${s[1]}</p><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+const P=[
+ {t:"Khotwa Sneaker Store",k:"E-commerce",c:"store",u:"projects/store/",d:"A complete online store, from homepage to admin dashboard, with cash on delivery and shipping rates for all 27 governorates.",f:["Advanced filters","Colors & sizes","Coupons","Order tracking","Stock management"],img:"store",big:1},
+ {t:"Smile Dental Clinic",k:"Healthcare",c:"svc",u:"projects/dental/",d:"Clinic website with an interactive booking flow confirmed on WhatsApp.",f:["Appointment booking","Services & prices","FAQ"],img:"dental"},
+ {t:"Matbakh Sitti Menu",k:"Restaurant",c:"food",u:"projects/restaurant/",d:"QR menu with categories, search and a cart that sends the order to WhatsApp.",f:["Cart","Dine-in or delivery","Menu search"],img:"restaurant"},
+ {t:"Power Zone Gym",k:"Fitness",c:"svc",u:"projects/gym/",d:"Gym website with membership plans, calculators and a class schedule.",f:["Plan toggle","BMI & calories","Class schedule"],img:"gym"},
+ {t:"Sakan Real Estate",k:"Real estate",c:"re",u:"projects/realestate/",d:"Property listings with filters, favorites and an installment calculator for each unit.",f:["Filters & sorting","Favorites","Installments"],img:"realestate"},
+ {t:"Wedding E-Invitation",k:"Invitations",c:"inv",u:"projects/invite/",d:"An invitation that opens from an envelope, with a live countdown and RSVP.",f:["Countdown","Map & calendar","RSVP"],img:"invite"}
+];
+const CATS=[["all","All"],["store","E-commerce"],["svc","Services"],["food","Restaurants"],["re","Real estate"],["inv","Invitations"]];
+let cur="all";
+function render(){
+ $('ft').innerHTML=CATS.map(c=>`<button data-c="${c[0]}" aria-pressed="${c[0]===cur}">${c[1]}</button>`).join('');
+ $('pg').innerHTML=P.filter(p=>cur==="all"||p.c===cur).map(p=>`<a class="pj${p.big&&cur==="all"?' big':''}" href="${p.u}" target="_blank" rel="noopener"><div class="shot"><img src="img/mock_${p.img}.webp" alt="${p.t} on laptop and phone" loading="lazy" width="1200" height="750"></div><div class="tx"><span class="k">${p.k}</span><h3>${p.t}</h3><p>${p.d}</p><ul class="feat">${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><span class="go">Open live demo →</span></div></a>`).join('');
+}
+$('ft').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cur=b.dataset.c;render()}});
+render();
+$('cf').addEventListener('submit',e=>{e.preventDefault();const n=$('cn').value.trim(),m=$('cm').value.trim();
+ if(n.length<2){$('ce').textContent='Please enter your name';return}if(m.length<10){$('ce').textContent='Tell me a bit more about your project';return}
+ $('ce').textContent='';const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';a.textContent='Open WhatsApp to send →';
+ a.href='https://wa.me/'+ME.whatsapp+'?text='+encodeURIComponent(`Hi Bishoy, I'm ${n}\nI need: ${$('ct').value}\n\n${m}`);$('ce').append(a)});
+
+/* security terminal */
+const TL=["<i>$</i> scan --site yourbusiness.com","✓ SSL certificate valid (A+)","✓ Firewall active · 1,284 bad requests blocked","✓ Admin login: 2FA enabled","✓ Last backup: today 03:00","<i>Status:</i> secure"];
+const term=$('term');let typed=false;
+function typeTerm(){if(typed)return;typed=true;let li=0,ci=0,out=[];const step=()=>{if(li>=TL.length)return;const line=TL[li];const plain=line.replace(/<[^>]+>/g,'');ci++;out[li]=ci>=plain.length?line:plain.slice(0,ci);term.innerHTML=out.join('\n')+'<span style="color:#3ddc6e">▍</span>';if(ci>=plain.length){li++;ci=0;setTimeout(step,260)}else setTimeout(step,22)};step()}
+term.textContent=' ';
+if('IntersectionObserver' in window){const to=new IntersectionObserver(es=>{if(es[0].isIntersecting){typeTerm();to.disconnect()}},{threshold:.3});to.observe(term)}else{term.innerHTML=TL.join('\n')}
+
+/* scroll reveal + counters */
+const io='IntersectionObserver' in window&&!RM?new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add('in');io.unobserve(en.target);
+ en.target.querySelectorAll('[data-n]').forEach(b=>{const n=+b.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-(1-k)**3))+(b.dataset.s||'');if(k<1)requestAnimationFrame(f)})(t0)})}),{threshold:.15}):null;
+function reveal(sel){document.querySelectorAll(sel).forEach((el,i)=>{if(!io||el.classList.contains('rv-done'))return;el.classList.add('rv','rv-done');el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)})}
+reveal('.sh, #process h2, #about .wrap>div:first-child, .ci');reveal('.nums>*');reveal('.s');reveal('.pj');reveal('.stp');reveal('.sec>div');reveal('#security h2');reveal('.why>div');reveal('#cf');
+document.querySelectorAll('.dcard').forEach(el=>{if(io){el.classList.add('rv-done');io.observe(el)}else el.classList.remove('rv')});
+$('ft').addEventListener('click',()=>reveal('.pj'));
+}
+</script>
+</body>
+</html>

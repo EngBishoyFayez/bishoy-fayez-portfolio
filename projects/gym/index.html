@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>باور زون جيم</title>
+<meta name="claude:search" content="موقع تجريبي لجيم باللغة العربية فيه باقات اشتراك بتبديل شهري وربع سنوي وسنوي، وحاسبة كتلة الجسم والسعرات، وجدول الكلاسات حسب اليوم، وفورم اشتراك يبعت على واتساب. تصميم برتقالي قوي وأبيض وأسود. Gym fitness website demo, membership pricing, BMI calculator, class schedule.">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16100c);--ink:light-dark(#141414,#f6efe9);--mut:light-dark(#5b5b5b,#b8aca2);--or:#ff5a1f;--soft:light-dark(#fff1ea,#2a1a12);--card:light-dark(#ffffff,#21160f);--line:light-dark(#f0dcd1,#3a281d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Alexandria,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0 0 .4em;line-height:1.1;font-weight:800}h2{font-size:clamp(30px,4.5vw,46px)}
+button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.wrap{max-width:1200px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:12px;border:0;background:#141414;color:#fff;font-weight:800;text-decoration:none;cursor:pointer}
+.tag{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:#141414;color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:62px;padding:0 max(5vw,16px);max-width:none;gap:12px}
+.logo{font-weight:800;font-size:21px;text-decoration:none;color:#fff}.logo i{font-style:normal;color:var(--or)}
+nav .links{display:flex;gap:22px}nav .links a{color:#fff;text-decoration:none;opacity:.85}
+nav .btn{background:var(--or);min-height:42px;padding:0 18px}
+@media(max-width:720px){nav .links{display:none}}
+</style>
+<nav><div class="wrap"><a class="logo" href="#top">باور<i>زون</i></a><div class="links"><a href="#plans">الباقات</a><a href="#calc">الحاسبة</a><a href="#sched">الجدول</a><a href="#join">اشترك</a></div><a class="btn" href="#join">ابدأ النهارده</a></div></nav>
+
+<style>
+.hero{background:var(--or);color:#141414;overflow:hidden;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(40px,6.5vw,64px)}
+.hero p{font-size:18px;max-width:30em;margin:0 0 22px}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px}
+.hero .ghost{background:transparent;color:#141414;border:2.5px solid #141414}
+.hero svg{width:100%;height:auto;display:block}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#141414;color:#fff;border-radius:18px 18px 0 0;padding:18px;gap:10px;text-align:center}
+.facts b{display:block;font-size:26px;color:var(--or)}.facts span{font-size:13px;opacity:.8}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band hero" id="top">
+ <div class="wrap">
+  <div>
+   <h1>تمرين حقيقي، نتيجة تشوفها في المراية</h1>
+   <p>صالة أجهزة كاملة، كلاسات جماعية كل يوم، ومدربين معتمدين يعملولك برنامج تمرين وأكل على مقاسك.</p>
+   <div class="row"><a class="btn" href="#plans">شوف الباقات</a><a class="btn ghost" href="#calc">احسب احتياجك</a></div>
+   <div class="facts"><div><b>24/7</b><span>مفتوح طول الوقت</span></div><div><b>+80</b><span>جهاز</span></div><div><b>14</b><span>كلاس أسبوعيًا</span></div></div>
+  </div>
+  <svg viewBox="0 0 520 420" aria-label="رسم لاعب يرفع أوزان">
+   <circle cx="270" cy="220" r="190" fill="#ff7a45"/>
+   <rect x="0" y="380" width="520" height="40" fill="#141414"/>
+   <rect x="60" y="360" width="400" height="20" rx="6" fill="#2b2b2b"/>
+   <g transform="translate(270 0)">
+    <rect x="-200" y="110" width="400" height="12" rx="6" fill="#d9d9d9"/>
+    <rect x="-216" y="70" width="26" height="92" rx="6" fill="#141414"/><rect x="-188" y="80" width="18" height="72" rx="5" fill="#333"/>
+    <rect x="190" y="70" width="26" height="92" rx="6" fill="#141414"/><rect x="170" y="80" width="18" height="72" rx="5" fill="#333"/>
+    <path d="M-70 120c0 40 20 70 30 110M70 120c0 40-20 70-30 110" stroke="#c98a62" stroke-width="22" stroke-linecap="round" fill="none"/>
+    <circle cx="0" cy="150" r="30" fill="#c98a62"/><path d="M-30 142c4-28 56-28 60 0-10-10-50-10-60 0z" fill="#141414"/>
+    <path d="M-48 190h96l-10 110h-76z" fill="#141414"/><path d="M-48 190h96l-4 30h-88z" fill="#ff5a1f"/>
+    <path d="M-38 300l-14 70M38 300l14 70" stroke="#2b2b2b" stroke-width="30" stroke-linecap="round"/>
+    <rect x="-80" y="362" width="44" height="16" rx="6" fill="#fff"/><rect x="36" y="362" width="44" height="16" rx="6" fill="#fff"/>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<style>
+.toggle{display:inline-flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px;margin:8px 0 24px;flex-wrap:wrap}
+.toggle button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:transparent;color:inherit;font-weight:600;cursor:pointer}
+.toggle button[aria-pressed=true]{background:#141414;color:#fff}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.plan{border:2px solid var(--line);border-radius:22px;padding:26px;background:var(--card);display:flex;flex-direction:column}
+.plan.top{border-color:var(--or);background:var(--soft)}
+.plan h3{font-size:22px}.plan .pr{font-size:40px;font-weight:800}.plan .pr small{font-size:15px;color:var(--mut);font-weight:400}
+.plan .save{color:var(--or);font-weight:600;font-size:14px;min-height:1.4em}
+.plan ul{padding:0;margin:16px 0 22px;list-style:none;flex:1}.plan li{padding:6px 0;border-bottom:1px solid var(--line)}
+.plan li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--or);margin-inline-end:10px}
+.plan .btn{width:100%}.plan.top .btn{background:var(--or)}
+.pop{align-self:flex-start;background:var(--or);color:#fff;font-size:13px;font-weight:600;border-radius:8px;padding:2px 10px;margin-bottom:8px}
+</style>
+<section class="band" id="plans">
+ <div class="wrap">
+  <h2>اختار باقتك</h2>
+  <div class="toggle" id="per"><button data-p="1" aria-pressed="true">شهري</button><button data-p="3" aria-pressed="false">3 شهور</button><button data-p="12" aria-pressed="false">سنوي</button></div>
+  <div class="plans" id="planGrid"></div>
+  <p class="tag">أسعار توضيحية للعرض.</p>
+ </div>
+</section>
+
+<style>
+#calc{background:#141414;color:#fff}
+#calc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f label{font-weight:600;font-size:15px}.f .full{grid-column:1/-1}
+.f input,.f select{width:100%;min-height:48px;margin-top:6px;padding:8px 12px;border-radius:12px;border:1.5px solid #3a3a3a;background:#1f1f1f;color:#fff}
+.res{background:#1f1f1f;border-radius:22px;padding:24px}
+.res .big{font-size:52px;font-weight:800;color:var(--or);line-height:1}
+.scale{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#4aa3ff 0 18%,#3ecf8e 18% 45%,#ffc23d 45% 70%,#ff5a1f 70%);margin:20px 0 6px;direction:ltr}
+.scale i{position:absolute;top:-6px;width:6px;height:26px;border-radius:3px;background:#fff;transform:translateX(-50%)}
+.lbls{display:flex;justify-content:space-between;font-size:13px;opacity:.75;direction:ltr}
+.kc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px;text-align:center}
+.kc div{background:#2a2a2a;border-radius:14px;padding:12px 6px}.kc b{display:block;font-size:22px}.kc span{font-size:13px;opacity:.75}
+@media(max-width:820px){#calc .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band" id="calc">
+ <div class="wrap">
+  <div>
+   <h2>احسب وزنك المثالي واحتياجك</h2>
+   <p style="opacity:.8">غيّر الأرقام والنتيجة بتتحدث على طول.</p>
+   <div class="f">
+    <label>الطول (سم)<input id="h" type="number" value="175" min="120" max="230"></label>
+    <label>الوزن (كجم)<input id="w" type="number" value="88" min="35" max="250"></label>
+    <label>السن<input id="a" type="number" value="28" min="14" max="90"></label>
+    <label>النوع<select id="s"><option value="m">ذكر</option><option value="f">أنثى</option></select></label>
+    <label class="full">مستوى النشاط<select id="act"><option value="1.2">قاعد معظم اليوم</option><option value="1.375" selected>تمرين 1–3 مرات أسبوعيًا</option><option value="1.55">تمرين 4–5 مرات</option><option value="1.725">تمرين يومي شاق</option></select></label>
+   </div>
+  </div>
+  <div class="res">
+   <div class="tag" style="color:#bbb">مؤشر كتلة الجسم</div>
+   <div class="big" id="bmi">–</div><div id="bmiTxt" style="font-weight:600;margin-top:6px"></div>
+   <div class="scale"><i id="mark"></i></div><div class="lbls"><span>15</span><span>18.5</span><span>25</span><span>30</span><span>40</span></div>
+   <div class="kc"><div><b id="k1"></b><span>تنشيف</span></div><div><b id="k2"></b><span>ثبات</span></div><div><b id="k3"></b><span>تضخيم</span></div></div>
+   <p class="tag" style="color:#999;margin-bottom:0">سعرات يومية تقريبية بمعادلة Mifflin-St Jeor، ومش بديل عن استشارة متخصص.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:8px 0 18px}
+.days button{flex:none;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:inherit;font-weight:600;cursor:pointer}
+.days button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
+.cls{display:grid;gap:10px}
+.cl{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--soft);border-radius:16px;padding:14px 18px}
+.cl time{font-weight:800;font-size:18px}.cl h3{font-size:18px;margin:0}.cl p{margin:0;color:var(--mut);font-size:14px}
+.lvl{font-size:13px;font-weight:600;border-radius:8px;padding:2px 10px;background:var(--card)}
+.seats{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.seats i{display:block;height:100%;background:var(--or)}
+@media(max-width:520px){.cl{grid-template-columns:64px minmax(0,1fr)}.lvl{grid-column:2;justify-self:start}}
+</style>
+<section class="band" id="sched">
+ <div class="wrap">
+  <h2>جدول الكلاسات</h2>
+  <div class="days" id="days"></div>
+  <div class="cls" id="cls"></div>
+ </div>
+</section>
+
+<style>
+#join{background:var(--soft)}
+#join form{max-width:640px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#join label{font-weight:600}#join .full{grid-column:1/-1}
+#join input,#join select{width:100%;min-height:48px;margin-top:6px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit}
+.err{color:var(--or);min-height:1.4em;margin:0;font-weight:600}
+footer{background:#141414;color:#bbb;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:520px){#join form{grid-template-columns:1fr}}
+</style>
+<section class="band" id="join">
+ <div class="wrap">
+  <h2>اشترك دلوقتي</h2>
+  <p>سجل بياناتك وهنكلمك نحدد معاد حصة تجريبية ببلاش.</p>
+  <form id="jf" novalidate>
+   <label>الاسم<input id="jn" autocomplete="name"></label>
+   <label>الموبايل<input id="jp" inputmode="tel"></label>
+   <label class="full">الباقة<select id="jpl"></select></label>
+   <p class="err full" id="jerr"></p>
+   <button class="btn full" style="background:var(--or)">احجز الحصة التجريبية</button>
+  </form>
+ </div>
+</section>
+<footer><div class="wrap"><span>© باور زون — موقع تجريبي</span><span>التجمع الخامس، القاهرة الجديدة · 0100 555 0456 (عنوان ورقم توضيحيين)</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const plans=[["أساسي",450,["صالة الأجهزة","خزانة ودش","تقييم InBody أول مرة"]],["برو",700,["كل مميزات الأساسي","كل الكلاسات الجماعية","برنامج تمرين شخصي","InBody شهري"],1],["إليت",1300,["كل مميزات برو","8 حصص مدرب خاص","نظام أكل أسبوعي","دخول ضيف مرتين"]]];
+const disc={1:0,3:.1,12:.25};let per=1;
+const m=n=>Math.round(n).toLocaleString('ar-EG');
+function rPlans(){
+ $('planGrid').innerHTML=plans.map(p=>{const mo=p[1]*(1-disc[per]);return `<article class="plan${p[3]?' top':''}">${p[3]?'<span class="pop">الأكثر اختيارًا</span>':''}<h3>${p[0]}</h3><div class="pr">${m(mo)} <small>ج.م / شهر</small></div><div class="save">${per>1?`إجمالي ${m(mo*per)} ج.م — توفير ${disc[per]*100}%`:''}</div><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#join" data-pick="${p[0]}">اشترك في ${p[0]}</a></article>`}).join('');
+ $('jpl').innerHTML=plans.map(p=>`<option>${p[0]} — ${per===1?'شهري':per===3?'3 شهور':'سنوي'}</option>`).join('');
+}
+$('per').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;per=+b.dataset.p;[...$('per').children].forEach(x=>x.setAttribute('aria-pressed',x===b));rPlans()});
+$('planGrid').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)$('jpl').selectedIndex=plans.findIndex(p=>p[0]===b.dataset.pick)});
+
+function calc(){
+ const h=+$('h').value,w=+$('w').value,a=+$('a').value,s=$('s').value,f=+$('act').value;
+ if(!(h>100&&w>30&&a>10)){$('bmi').textContent='–';return}
+ const b=w/((h/100)**2);$('bmi').textContent=b.toFixed(1);
+ const t=b<18.5?'نقص في الوزن':b<25?'وزن مثالي':b<30?'زيادة في الوزن':'سمنة';
+ const lo=18.5*(h/100)**2,hi=24.9*(h/100)**2;
+ $('bmiTxt').textContent=`${t} · الوزن الصحي لطولك من ${m(lo)} لـ ${m(hi)} كجم`;
+ $('mark').style.left=Math.min(100,Math.max(0,(b-15)/25*100))+'%';
+ const bmr=10*w+6.25*h-5*a+(s==='m'?5:-161),tdee=bmr*f;
+ $('k1').textContent=m(tdee-500);$('k2').textContent=m(tdee);$('k3').textContent=m(tdee+300);
+}
+['h','w','a','s','act'].forEach(id=>$(id).addEventListener('input',calc));
+
+const dn=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+const pool=[["كروس فيت","كابتن أحمد","متقدم"],["زومبا","كابتن ريم","مبتدئ"],["سبينينج","كابتن يوسف","متوسط"],["يوجا","كابتن دينا","مبتدئ"],["بوكسينج","كابتن مازن","متوسط"],["HIIT","كابتن أحمد","متقدم"]];
+const hours=["7:00 ص","10:00 ص","6:00 م","8:00 م"];
+const jsToSat=[1,2,3,4,5,6,0];let day=jsToSat[new Date().getDay()];
+function rSched(){
+ $('days').innerHTML=dn.map((d,i)=>`<button data-d="${i}" aria-pressed="${i===day}">${d}</button>`).join('');
+ const n=day===6?2:(day%2?3:4);
+ $('cls').innerHTML=Array.from({length:n},(_,k)=>{const c=pool[(day*2+k)%6],taken=(day*3+k*5)%12+6;return `<div class="cl"><time>${hours[k]}</time><div><h3>${c[0]}</h3><p>${c[1]} · ${20-taken} مكان فاضي من 20</p><div class="seats"><i style="width:${taken/20*100}%"></i></div></div><span class="lvl">${c[2]}</span></div>`}).join('');
+}
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;day=+b.dataset.d;rSched()});
+
+$('jf').addEventListener('submit',e=>{
+ e.preventDefault();const n=$('jn').value.trim(),p=$('jp').value.trim();
+ if(n.length<2){$('jerr').textContent='اكتب اسمك';return}
+ if(!/^01[0125]\d{8}$/.test(p)){$('jerr').textContent='رقم موبايل مصري صحيح (11 رقم)';return}
+ const t=`اشتراك جديد\nالاسم: ${n}\nالموبايل: ${p}\nالباقة: ${$('jpl').value}`;
+ $('jerr').innerHTML='';const a=document.createElement('a');a.className='btn';a.style.background='#1f9d55';a.target='_blank';a.rel='noopener';a.href='https://wa.me/201005550456?text='+encodeURIComponent(t);a.textContent='تمام! كمّل التأكيد على واتساب';$('jerr').append(a);
+});
+rPlans();calc();rSched();
+}
+</script>
+</body>
+</html>

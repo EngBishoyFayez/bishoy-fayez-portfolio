@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سكن للعقارات</title>
+<meta name="claude:search" content="موقع تجريبي لشركة عقارات بالعربي فيه بحث وفلترة الوحدات بالمدينة والنوع وعدد الغرف والسعر، وترتيب ومفضلة، ونافذة تفاصيل فيها حاسبة تقسيط بالمقدم وعدد السنين وزر تواصل واتساب. تصميم أبيض وأزرق نيلي وأصفر شمسي. Real estate listings website demo, property search, installment calculator.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1630);--ink:light-dark(#121a33,#eef1fb);--mut:light-dark(#5a6380,#a9b2cf);--ind:#1f3a93;--sun:#ffc93c;--soft:light-dark(#eef2fc,#17214a);--card:light-dark(#ffffff,#141e40);--line:light-dark(#dfe5f5,#263266)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0 0 .3em;line-height:1.1;font-weight:800}h2{font-size:clamp(28px,4vw,42px)}
+button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.px{padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+.tag{font-size:14px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--ind);color:#fff;padding-top:18px;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:52px}
+.logo{font-weight:800;font-size:24px}.logo span{color:var(--sun)}
+.top a{color:#fff;text-decoration:none;font-weight:500}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:end;padding-top:24px}
+.hero h1{font-size:clamp(36px,5.5vw,56px)}
+.hero p{font-size:19px;opacity:.9;max-width:28em}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:780px){.hgrid{grid-template-columns:1fr}}
+</style>
+<header class="hero px">
+ <div class="wrap">
+  <div class="top"><div class="logo">سـ<span>ـكن</span></div><a href="#list">الوحدات المتاحة</a></div>
+  <div class="hgrid">
+   <div style="padding-bottom:110px">
+    <h1>بيتك الجاي مستنيك هنا</h1>
+    <p>شقق وفيلات ودوبلكسات في أهم مناطق القاهرة والساحل، بمقدمات تبدأ من 10% وتقسيط لحد 8 سنين.</p>
+   </div>
+   <svg viewBox="0 0 560 360" aria-label="رسم مباني سكنية">
+    <circle cx="430" cy="90" r="46" fill="#ffc93c"/>
+    <rect x="20" y="120" width="130" height="240" fill="#2c4cb0"/><rect x="20" y="120" width="130" height="14" fill="#3b5cc4"/>
+    <rect x="160" y="60" width="150" height="300" fill="#fff"/><rect x="290" y="60" width="20" height="300" fill="#d6defa"/>
+    <rect x="320" y="150" width="120" height="210" fill="#e8b830"/><rect x="420" y="150" width="20" height="210" fill="#cf9f1c"/>
+    <rect x="450" y="200" width="100" height="160" fill="#2c4cb0"/>
+    <g id="wins"></g>
+    <rect x="0" y="340" width="560" height="20" fill="#16297a"/>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<style>
+.filters{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:-90px;position:relative;z-index:2;box-shadow:0 18px 40px #0b153d22;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end}
+.filters label{font-weight:500;font-size:15px}
+.filters select,.filters input[type=range]{width:100%;margin-top:6px}
+.filters select{min-height:48px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:inherit}
+input[type=range]{accent-color:var(--ind);height:48px}
+.reset{min-height:48px;border-radius:12px;border:0;background:var(--sun);color:#121a33;font-weight:800;cursor:pointer}
+@media(max-width:900px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .price{grid-column:1/-1}}
+</style>
+<div class="px"><div class="wrap filters" role="search">
+ <label>المدينة<select id="fCity"></select></label>
+ <label>النوع<select id="fType"></select></label>
+ <label>الغرف<select id="fRooms"><option value="0">أي عدد</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option></select></label>
+ <label class="price">أقصى سعر: <b id="pv"></b><input id="fPrice" type="range" min="2" max="20" step="0.5" value="20"></label>
+ <button class="reset" id="reset">مسح الفلاتر</button>
+</div></div>
+
+<style>
+#list{padding-block:36px 60px}
+.lh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.lh select{min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit}
+.fav-only{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.fav-only input{width:20px;height:20px;accent-color:var(--ind)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative}.ph svg{display:block;width:100%;height:auto}
+.heart{position:absolute;top:10px;left:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fffe;cursor:pointer;display:grid;place-items:center}
+.heart[aria-pressed=true] path{fill:#e5383b;stroke:#e5383b}
+.badge{position:absolute;top:12px;right:12px;background:var(--sun);color:#121a33;font-weight:800;font-size:13px;border-radius:8px;padding:2px 10px}
+.cb{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cb .pr{font-size:24px;font-weight:800;color:var(--ind)}:root[data-theme=dark] .cb .pr{color:var(--sun)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cb .pr{color:var(--sun)}}
+.cb h3{font-size:19px;margin:0}
+.specs{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mut);font-size:15px;margin:6px 0 10px}
+.more{margin-top:auto;min-height:46px;border-radius:12px;border:1.5px solid var(--ind);background:transparent;color:inherit;font-weight:800;cursor:pointer}
+.none{text-align:center;padding:50px;color:var(--mut);grid-column:1/-1}
+</style>
+<main id="list" class="px"><div class="wrap">
+ <div class="lh"><div><h2 style="margin:0">الوحدات المتاحة</h2><span class="tag" id="count"></span></div>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><label class="fav-only"><input type="checkbox" id="favOnly">المفضلة بس</label>
+  <select id="sort" aria-label="ترتيب"><option value="new">الأحدث</option><option value="lo">السعر: الأقل</option><option value="hi">السعر: الأعلى</option><option value="area">المساحة: الأكبر</option></select></div></div>
+ <div class="grid" id="grid"></div>
+ <p class="tag">وحدات وأسعار توضيحية للعرض فقط.</p>
+</div></main>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:#0b153dcc;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mbox{background:var(--bg);border-radius:24px;max-width:760px;width:100%;max-height:92vh;overflow:auto}
+.mbox .ph svg{border-radius:24px 24px 0 0}
+.mb{padding:20px clamp(16px,3vw,28px) 26px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fffe;font-size:24px;cursor:pointer;color:#121a33}
+.calc{background:var(--soft);border-radius:18px;padding:18px;margin:16px 0}
+.calc label{display:block;font-weight:500;margin-top:8px}.calc input{width:100%}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;text-align:center}
+.out div{background:var(--card);border-radius:14px;padding:10px 6px}.out b{display:block;font-size:20px;color:var(--ind)}
+.wa{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:14px;background:#1f9d55;color:#fff;font-weight:800;text-decoration:none}
+footer{background:var(--ind);color:#d6defa;padding:28px max(5vw,16px);font-size:15px}
+@media(max-width:480px){.out b{font-size:17px}}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+<footer><div class="wrap">© سكن للتسويق العقاري — موقع تجريبي · 0100 555 0789 (رقم توضيحي)</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const wins=[];[[30,140,3,6],[175,80,3,8],[332,170,3,5],[462,220,2,4]].forEach(([x,y,c,r])=>{for(let i=0;i<c;i++)for(let j=0;j<r;j++)wins.push(`<rect x="${x+i*38}" y="${y+j*34}" width="24" height="20" rx="3" fill="${(i+j)%3?'#9fb3f0':'#ffe7a3'}"/>`)});
+$('wins').innerHTML=wins.join('');
+const cities=["التجمع الخامس","الشيخ زايد","العاصمة الإدارية","الساحل الشمالي","المعادي"];
+const types=["شقة","دوبلكس","فيلا","شاليه"];
+const raw=[[0,0,3,165,6.2],[1,2,5,420,18.5],[2,0,2,120,3.4],[3,3,2,95,5.1],[4,0,3,180,7.8],[0,1,4,260,11],[1,0,3,150,5.6],[2,1,4,230,8.9],[3,2,4,300,16],[4,0,2,110,4.3],[0,2,5,380,19.5],[1,1,3,210,8.2],[2,0,3,145,4.9],[3,3,3,130,7.4]];
+const items=raw.map((r,i)=>({id:i,city:r[0],type:r[1],rooms:r[2],area:r[3],price:r[4],baths:Math.max(1,r[2]-1),fin:i%3?'متشطب':'نص تشطيب',ready:i%4===0?'استلام فوري':'استلام 2028',isNew:i%5===1}));
+const pal=[["#ffc93c","#1f3a93"],["#9fb3f0","#16297a"],["#f6a6a6","#7a2e2e"],["#a7e0d8","#1d5f57"],["#ffd8a8","#8a4b10"]];
+function pic(it){const[a,b]=pal[it.id%5];const t=it.type;
+ let bld=t===2?`<path d="M60 120l90-60 90 60v70H60z" fill="#fff"/><path d="M150 60l90 60h-20l-70-46z" fill="#e3e8f7"/><rect x="130" y="140" width="40" height="50" fill="${b}"/><rect x="80" y="130" width="34" height="26" fill="${a}"/><rect x="186" y="130" width="34" height="26" fill="${a}"/>`
+ :t===3?`<rect x="70" y="110" width="160" height="80" fill="#fff"/><path d="M60 110h180l-20-24H80z" fill="${b}"/><rect x="90" y="130" width="50" height="60" fill="${a}"/><rect x="160" y="130" width="50" height="34" fill="${a}"/><path d="M0 200q75-14 150 0t150 0v20H0z" fill="#6fc3e8"/>`
+ :`<rect x="${t===1?80:95}" y="${t===1?70:50}" width="${t===1?140:110}" height="${t===1?120:140}" fill="#fff"/><rect x="${t===1?200:185}" y="${t===1?70:50}" width="20" height="${t===1?120:140}" fill="#e3e8f7"/>`+Array.from({length:t===1?6:8},(_,k)=>`<rect x="${(t===1?95:110)+(k%2)*(t===1?60:46)}" y="${(t===1?84:64)+Math.floor(k/2)*(t===1?36:30)}" width="${t===1?44:30}" height="20" fill="${a}"/>`).join('');
+ return `<svg viewBox="0 0 300 210"><rect width="300" height="210" fill="${b}"/><circle cx="250" cy="44" r="20" fill="${a}"/>${bld}<rect y="190" width="300" height="20" fill="#0005"/></svg>`};
+let favs=[];try{favs=JSON.parse(localStorage.getItem('sakan-favs')||'[]')}catch(e){}
+const saveFav=()=>{try{localStorage.setItem('sakan-favs',JSON.stringify(favs))}catch(e){}};
+const M=n=>n>=1?`${n.toLocaleString('ar-EG')} مليون`:`${(n*1000).toLocaleString('ar-EG')} ألف`;
+$('fCity').innerHTML='<option value="-1">كل المدن</option>'+cities.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
+$('fType').innerHTML='<option value="-1">كل الأنواع</option>'+types.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
+function render(){
+ const c=+$('fCity').value,t=+$('fType').value,r=+$('fRooms').value,p=+$('fPrice').value,fo=$('favOnly').checked,s=$('sort').value;
+ $('pv').textContent=p>=20?'بدون حد':M(p)+' ج.م';
+ let L=items.filter(it=>(c<0||it.city===c)&&(t<0||it.type===t)&&it.rooms>=r&&it.price<=p&&(!fo||favs.includes(it.id)));
+ L.sort((a,b)=>s==='lo'?a.price-b.price:s==='hi'?b.price-a.price:s==='area'?b.area-a.area:b.id-a.id);
+ $('count').textContent=`${L.length.toLocaleString('ar-EG')} وحدة مطابقة`;
+ $('grid').innerHTML=L.map(it=>`<article class="card"><div class="ph">${pic(it)}${it.isNew?'<span class="badge">جديد</span>':''}<button class="heart" data-fav="${it.id}" aria-pressed="${favs.includes(it.id)}" aria-label="مفضلة"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="none" stroke="#121a33" stroke-width="2"/></svg></button></div><div class="cb"><span class="pr">${M(it.price)} ج.م</span><h3>${types[it.type]} في ${cities[it.city]}</h3><div class="specs"><span>${it.rooms} غرف</span><span>${it.baths} حمام</span><span>${it.area} م²</span><span>${it.ready}</span></div><button class="more" data-open="${it.id}">التفاصيل والتقسيط</button></div></article>`).join('')||'<p class="none">مفيش وحدات بالمواصفات دي، جرّب توسّع البحث</p>';
+}
+function openM(id){const it=items[id];
+ $('mbox').innerHTML=`<div class="ph" style="position:relative">${pic(it)}<button class="x" id="mx" aria-label="إغلاق">×</button></div><div class="mb"><h2>${types[it.type]} ${it.area} م² — ${cities[it.city]}</h2><p class="tag">${it.rooms} غرف · ${it.baths} حمام · ${it.fin} · ${it.ready}</p><div class="calc"><h3 style="font-size:20px">احسب التقسيط</h3><label>المقدم: <b id="dpv"></b><input type="range" id="dp" min="10" max="50" step="5" value="20"></label><label>مدة التقسيط: <b id="yv"></b><input type="range" id="yr" min="1" max="8" value="5"></label><div class="out"><div><b id="o1"></b><span class="tag">المقدم</span></div><div><b id="o2"></b><span class="tag">القسط الشهري</span></div><div><b id="o3"></b><span class="tag">ربع سنوي</span></div></div></div><a class="wa" id="mwa" target="_blank" rel="noopener" href="#">اسأل عن الوحدة على واتساب</a></div>`;
+ const up=()=>{const dp=+$('dp').value,y=+$('yr').value,P=it.price*1e6,down=P*dp/100,mo=(P-down)/(y*12);
+  $('dpv').textContent=dp+'%';$('yv').textContent=y+' سنين';$('o1').textContent=Math.round(down).toLocaleString('ar-EG');$('o2').textContent=Math.round(mo).toLocaleString('ar-EG');$('o3').textContent=Math.round(mo*3).toLocaleString('ar-EG');
+  $('mwa').href='https://wa.me/201005550789?text='+encodeURIComponent(`مهتم بـ${types[it.type]} ${it.area} م² في ${cities[it.city]} (كود ${it.id+100})\nمقدم ${dp}% وتقسيط ${y} سنين`)};
+ $('dp').addEventListener('input',up);$('yr').addEventListener('input',up);up();
+ $('mx').addEventListener('click',closeM);$('modal').classList.add('open');$('mx').focus();
+}
+function closeM(){$('modal').classList.remove('open')}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+$('grid').addEventListener('click',e=>{
+ const f=e.target.closest('[data-fav]'),o=e.target.closest('[data-open]');
+ if(f){const id=+f.dataset.fav;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];saveFav();render()}
+ if(o)openM(+o.dataset.open);
+});
+['fCity','fType','fRooms','fPrice','favOnly','sort'].forEach(id=>$(id).addEventListener('input',render));
+$('reset').addEventListener('click',()=>{$('fCity').value=-1;$('fType').value=-1;$('fRooms').value=0;$('fPrice').value=20;$('favOnly').checked=false;render()});
+render();
+}
+</script>
+</body>
+</html>
